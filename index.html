@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Cake｜精品蛋糕專賣店</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Microsoft JhengHei",sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#fffaf7;
+    color:#333;
+}
+
+/* Header */
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+    box-shadow:0 2px 10px rgba(0,0,0,.05);
+}
+
+nav{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 20px;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#d16a5c;
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#333;
+    font-weight:500;
+}
+
+.cart{
+    background:#d16a5c;
+    color:white;
+    padding:8px 15px;
+    border-radius:30px;
+}
+
+/* Hero */
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),
+    url("https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1600&q=80");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+.hero-content h1{
+    font-size:4rem;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    font-size:1.2rem;
+    margin-bottom:30px;
+}
+
+.btn{
+    background:#d16a5c;
+    color:white;
+    text-decoration:none;
+    padding:15px 35px;
+    border-radius:50px;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#b85648;
+}
+
+/* Section */
+section{
+    padding:90px 20px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-title h2{
+    font-size:2.5rem;
+    color:#d16a5c;
+}
+
+/* Products */
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.card-body{
+    padding:20px;
+}
+
+.card-body h3{
+    margin-bottom:10px;
+}
+
+.price{
+    color:#d16a5c;
+    font-size:22px;
+    font-weight:bold;
+    margin:15px 0;
+}
+
+.buy-btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#d16a5c;
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+/* About */
+.about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+}
+
+.about img{
+    width:100%;
+    border-radius:20px;
+}
+
+.about-text h3{
+    color:#d16a5c;
+    margin-bottom:15px;
+    font-size:2rem;
+}
+
+.about-text p{
+    line-height:1.8;
+}
+
+/* Reviews */
+.review-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.review{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,.05);
+}
+
+.review p{
+    margin-bottom:15px;
+    line-height:1.8;
+}
+
+.review h4{
+    color:#d16a5c;
+}
+
+/* Contact */
+.contact{
+    background:#fff1ea;
+    text-align:center;
+}
+
+.contact h2{
+    color:#d16a5c;
+    margin-bottom:20px;
+}
+
+.contact p{
+    margin-bottom:10px;
+}
+
+/* Footer */
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+/* Responsive */
+@media(max-width:768px){
+
+.hero-content h1{
+    font-size:2.6rem;
+}
+
+.about{
+    grid-template-columns:1fr;
+}
+
+.nav-links{
+    display:none;
+}
+
+}
+</style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <div class="logo">Sweet Cake</div>
+
+        <div class="nav-links">
+            <a href="#products">蛋糕商品</a>
+            <a href="#about">關於我們</a>
+            <a href="#reviews">顧客評價</a>
+            <a href="#contact">聯絡我們</a>
+        </div>
+
+        <div class="cart">
+            購物車 <span id="cartCount">0</span>
+        </div>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>幸福從一口蛋糕開始</h1>
+        <p>手工製作・每日新鮮烘焙・精選天然食材</p>
+        <a href="#products" class="btn">立即選購</a>
+    </div>
+</section>
+
+<section id="products">
+    <div class="container">
+
+        <div class="section-title">
+            <h2>人氣蛋糕</h2>
+        </div>
+
+        <div class="products">
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=900&q=80">
+                <div class="card-body">
+                    <h3>草莓奶油蛋糕</h3>
+                    <p>新鮮草莓與北海道鮮奶油完美結合。</p>
+                    <div class="price">NT$680</div>
+                    <button class="buy-btn" onclick="addToCart()">加入購物車</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1464306076886-da185f6a9d05?auto=format&fit=crop&w=900&q=80">
+                <div class="card-body">
+                    <h3>巧克力慕斯蛋糕</h3>
+                    <p>濃郁可可香氣，入口即化。</p>
+                    <div class="price">NT$720</div>
+                    <button class="buy-btn" onclick="addToCart()">加入購物車</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=80">
+                <div class="card-body">
+                    <h3>藍莓乳酪蛋糕</h3>
+                    <p>香濃乳酪搭配酸甜藍莓果醬。</p>
+                    <div class="price">NT$750</div>
+                    <button class="buy-btn" onclick="addToCart()">加入購物車</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section id="about">
+    <div class="container">
+
+        <div class="about">
+
+            <img src="https://images.unsplash.com/photo-1519864600265-abb23847ef2c?auto=format&fit=crop&w=1200&q=80">
+
+            <div class="about-text">
+                <h3>用甜點傳遞幸福</h3>
+                <p>
+                    Sweet Cake 堅持使用天然食材與手工烘焙技術，
+                    每一顆蛋糕都由甜點師細心製作。
+                    從生日慶祝到節日送禮，
+                    希望讓每個重要時刻都充滿幸福滋味。
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section id="reviews">
+    <div class="container">
+
+        <div class="section-title">
+            <h2>顧客好評</h2>
+        </div>
+
+        <div class="review-grid">
+
+            <div class="review">
+                <p>
+                    「草莓蛋糕超級好吃，奶油完全不膩！」
+                </p>
+                <h4>★★★★★ 王小姐</h4>
+            </div>
+
+            <div class="review">
+                <p>
+                    「生日派對訂購，大人小孩都很喜歡。」
+                </p>
+                <h4>★★★★★ 陳先生</h4>
+            </div>
+
+            <div class="review">
+                <p>
+                    「包裝精美，非常適合送禮。」
+                </p>
+                <h4>★★★★★ 林小姐</h4>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section id="contact" class="contact">
+    <div class="container">
+
+        <h2>聯絡我們</h2>
+
+        <p>📍 台中市西屯區幸福路88號</p>
+        <p>📞 04-1234-5678</p>
+        <p>✉ hello@sweetcake.com</p>
+
+    </div>
+</section>
+
+<footer>
+    © 2026 Sweet Cake. All Rights Reserved.
+</footer>
+
+<script>
+
+let cart = 0;
+
+function addToCart(){
+    cart++;
+    document.getElementById("cartCount").innerText = cart;
+}
+
+</script>
+
+</body>
+</html>
